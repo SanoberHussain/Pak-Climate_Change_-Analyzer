@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glacier - Pak ClimateChangeAnalyzer</title>
+    <!-- Chart.js & Leaflet -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="feedback.css" />
+
+    <!-- EmailJS CDN -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    ></script>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <img
+            src="./img/logo.png"
+            alt="Climate Portal Logo"
+            class="logo-image"
+          />
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav" id="mobileNav">
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Glacier Section -->
+      <div class="section-title">
+        <h2 class="animate-text">Glacier Monitoring</h2>
+        <p class="section-subtitle">
+          Comprehensive glacier tracking and analysis across Pakistan's northern
+          regions
+        </p>
+      </div>
+
+      <!-- Enhanced Climate Data Analysis -->
+      <div class="features-grid">
+        <div class="feature-card ghg-card">
+          <div class="feature-header">
+            <i class="fas fa-mountain"></i>
+            <h3>Glacier Data Analysis</h3>
+          </div>
+          <div class="feature-content">
+            <p class="feature-subtitle">
+              Explore glacier locations, changes, and monitoring data across
+              Pakistan's mountain regions
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+              <button class="tab-btn active" data-tab="glacier-map-tab">
+                Glacier Map
+              </button>
+              <button class="tab-btn" data-tab="glacier-chart-tab">
+                Change Analysis
+              </button>
+            </div>
+
+            <!-- Glacier Map Tab -->
+            <div id="glacier-map-tab" class="tab-content active">
+              <h3 class="feature-title">Pakistan Glaciers Map</h3>
+              <div
+                id="glacierMap"
+                style="height: 400px; border-radius: 8px"
+              ></div>
+            </div>
+
+            <!-- Glacier Chart Tab -->
+            <div id="glacier-chart-tab" class="tab-content">
+              <h3 class="feature-title">Glacier Change Analysis</h3>
+              <div class="chart-container">
+                <div class="chart-sidebar">
+                  <div class="filter-section">
+                    <h4><i class="fas fa-filter"></i> Filters</h4>
+                    <div class="filter-group">
+                      <label for="glacierChartType">Chart Type</label>
+                      <select id="glacierChartType" class="chart-select">
+                        <option value="elevation">Elevation Change</option>
+                        <option value="volume">Volume Change</option>
+                      </select>
+                    </div>
+                    <div class="filter-group">
+                      <label for="glacierNameFilter">Glacier Name</label>
+                      <select id="glacierNameFilter" class="chart-select">
+                        <option value="all">All Glaciers</option>
+                      </select>
+                    </div>
+                    <div class="filter-group">
+                      <label>Chart Options</label>
+                      <select id="glacierChartStyle" class="chart-select">
+                        <option value="line">Line Chart</option>
+                        <option value="bar">Bar Chart</option>
+                        <option value="scatter">Scatter Plot</option>
+                      </select>
+                      <div class="checkbox-option">
+                        <input type="checkbox" id="showGlacierTrendline" />
+                        <label for="showGlacierTrendline">Show Trendline</label>
+                      </div>
+                    </div>
+                    <div class="filter-group">
+                      <label>Export Data</label>
+                      <button class="export-btn" id="exportGlacierBtn">
+                        <i class="fas fa-download"></i> Export CSV
+                      </button>
+                      <button class="share-btn" id="shareGlacierBtn">
+                        <i class="fas fa-share"></i> Share Data
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-main">
+                  <!-- <div class="data-overview">
+                    <div class="overview-card">
+                      <div class="overview-value latest" id="glacierLatestValue" style="color: #e74c3c">--</div>
+                      <div class="overview-label">Latest Change</div>
+                      <div class="trend-icon up" id="glacierLatestTrend">
+                        <i class="fas fa-arrow-up"></i>
+                      </div>
+                    </div>
+                    <div class="overview-card">
+                      <div class="overview-value average" id="glacierAverageValue" style="color: #3498db">--</div>
+                      <div class="overview-label">Average Change</div>
+                      <div class="trend-icon neutral" id="glacierAverageTrend">
+                        <i class="fas fa-minus"></i>
+                      </div>
+                    </div>
+                    <div class="overview-card">
+                      <div class="overview-value peak" id="glacierPeakValue" style="color: #e74c3c">--</div>
+                      <div class="overview-label">Peak Change</div>
+                      <div class="trend-icon up" id="glacierPeakTrend">
+                        <i class="fas fa-arrow-up"></i>
+                      </div>
+                    </div>
+                    <div class="overview-card">
+                      <div class="overview-value lowest" id="glacierLowestValue" style="color: #27ae60">--</div>
+                      <div class="overview-label">Lowest Change</div>
+                      <div class="trend-icon down" id="glacierLowestTrend">
+                        <i class="fas fa-arrow-down"></i>
+                      </div>
+                    </div>
+                  </div> -->
+                  <div class="chart-wrapper">
+                    <canvas id="glacierChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Pak ClimateChangeAnalyzer</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Advanced climate analytics platform for researchers and
+              professionals. Providing accurate, real-time data with powerful
+              visualization tools for Pakistan's climate monitoring.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="causes.html">Causes</a></li>
+              <li><a href="effects.html">Effects</a></li>
+              <li><a href="overview.html">Overview</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Data Sources</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="emission.html">GHG Emissions</a></li>
+              <li><a href="temperature.html">Temperature Data</a></li>
+              <li><a href="glacier.html">Glacier Monitoring</a></li>
+              <li><a href="overview.html">Climate Analysis</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              For research collaboration and data access inquiries, please reach
+              out to our team.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Pak ClimateChangeAnalyzer. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Loading Indicator -->
+    <div class="loading-indicator">
+      <div class="spinner"></div>
+      <p>Loading climate data...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Error loading data. Please check your connection.</span>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="feedback.js"></script>
+  </body>
+</html>

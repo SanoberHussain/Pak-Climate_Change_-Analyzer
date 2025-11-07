@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emissions - Pak ClimateChangeAnalyzer</title>
+    <!-- Chart.js & Leaflet -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="feedback.css" />
+
+    <!-- EmailJS CDN -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    ></script>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <img
+            src="./img/logo.png"
+            alt="Climate Portal Logo"
+            class="logo-image"
+          />
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav" id="mobileNav">
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Emissions Section -->
+      <div class="section-title">
+        <h2 class="animate-text">Greenhouse Gas Emissions</h2>
+        <p class="section-subtitle">
+          Comprehensive analysis of CO₂, CH₄, and N₂O emissions across
+          Pakistan's provinces
+        </p>
+      </div>
+
+      <!-- Enhanced Climate Data Analysis -->
+      <div class="features-grid">
+        <div class="feature-card ghg-card">
+          <div class="feature-header">
+            <i class="fas fa-chart-area"></i>
+            <h3>Emissions Data Analysis</h3>
+          </div>
+          <div class="feature-content">
+            <p class="feature-subtitle">
+              Explore detailed greenhouse gas emissions data for Pakistan with
+              interactive charts and maps
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+              <button class="tab-btn active" data-tab="emissions-graph-tab">
+                Graph Analysis
+              </button>
+              <button class="tab-btn" data-tab="emissions-map-tab">
+                Provincial Map
+              </button>
+            </div>
+
+            <!-- Emissions Graph Tab -->
+            <div id="emissions-graph-tab" class="tab-content active">
+              <div class="chart-container">
+                <div class="chart-sidebar">
+                  <div class="filter-section">
+                    <h4><i class="fas fa-filter"></i> Filters</h4>
+                    <div class="filter-group">
+                      <label>Greenhouse Gas</label>
+                      <div class="gas-options">
+                        <div class="gas-option">
+                          <input type="checkbox" id="co2" value="co2" checked />
+                          <label for="co2"
+                            ><i
+                              class="fas fa-circle"
+                              style="color: #e74c3c"
+                            ></i>
+                            Carbon Dioxide (CO₂)</label
+                          >
+                        </div>
+                        <div class="gas-option">
+                          <input type="checkbox" id="ch4" value="ch4" />
+                          <label for="ch4"
+                            ><i
+                              class="fas fa-circle"
+                              style="color: #3498db"
+                            ></i>
+                            Methane (CH₄)</label
+                          >
+                        </div>
+                        <div class="gas-option">
+                          <input type="checkbox" id="n2o" value="n2o" />
+                          <label for="n2o"
+                            ><i
+                              class="fas fa-circle"
+                              style="color: #27ae60"
+                            ></i>
+                            Nitrous Oxide (N₂O)</label
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="filter-group">
+                      <label>Province</label>
+                      <select id="provinceFilter" class="chart-select">
+                        <option value="all">All Pakistan</option>
+                        <option value="punjab">Punjab</option>
+                        <option value="sindh">Sindh</option>
+                        <option value="kpk">KPK</option>
+                        <option value="balochistan">Balochistan</option>
+                      </select>
+                    </div>
+                    <div class="filter-group">
+                      <label>Chart Options</label>
+                      <select id="chartType" class="chart-select">
+                        <option value="line">Line Chart</option>
+                        <option value="area">Area Chart</option>
+                        <option value="bar">Bar Chart</option>
+                      </select>
+                      <div class="checkbox-option">
+                        <input type="checkbox" id="showTrendline" />
+                        <label for="showTrendline">Show Trendline</label>
+                      </div>
+                    </div>
+                    <div class="filter-group">
+                      <label>Export Data</label>
+                      <button class="export-btn">
+                        <i class="fas fa-download"></i> Export CSV
+                      </button>
+                      <button class="share-btn">
+                        <i class="fas fa-share"></i> Share Data
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-main">
+                  <h3 id="chartTitle">
+                    Carbon Dioxide (CO₂) Emissions in Pakistan (1947-2024)
+                  </h3>
+                  <div class="chart-wrapper">
+                    <canvas id="ghsChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Emissions Map Tab -->
+            <div id="emissions-map-tab" class="tab-content">
+              <h3 class="feature-title">Pakistan Emissions Map</h3>
+              <div class="map-controls">
+                <div class="year-selector">
+                  <label for="emissionsYearSelect">Select Year:</label>
+                  <select
+                    id="emissionsYearSelect"
+                    class="year-dropdown"
+                  ></select>
+                </div>
+                <div class="gas-buttons">
+                  <button class="gas-btn active" data-gas="co2">
+                    CO₂ Emissions
+                  </button>
+                  <button class="gas-btn" data-gas="ch4">CH₄ Emissions</button>
+                  <button class="gas-btn" data-gas="n2o">N₂O Emissions</button>
+                </div>
+              </div>
+              <div id="mapLegendContainer" class="map-legend-container"></div>
+              <div
+                id="provinceMap"
+                style="
+                  height: 500px;
+                  border-radius: 8px;
+                  overflow: hidden;
+                  position: relative;
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Pak ClimateChangeAnalyzer</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Advanced climate analytics platform for researchers and
+              professionals. Providing accurate, real-time data with powerful
+              visualization tools for Pakistan's climate monitoring.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="causes.html">Causes</a></li>
+              <li><a href="effects.html">Effects</a></li>
+              <li><a href="overview.html">Overview</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Data Sources</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="emission.html">GHG Emissions</a></li>
+              <li><a href="temperature.html">Temperature Data</a></li>
+              <li><a href="glacier.html">Glacier Monitoring</a></li>
+              <li><a href="overview.html">Climate Analysis</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              For research collaboration and data access inquiries, please reach
+              out to our team.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Pak ClimateChangeAnalyzer. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Loading Indicator -->
+    <div class="loading-indicator">
+      <div class="spinner"></div>
+      <p>Loading climate data...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Error loading data. Please check your connection.</span>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="feedback.js"></script>
+  </body>
+</html>

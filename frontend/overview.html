@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overview - Pak ClimateChangeAnalyzer</title>
+    <!-- Chart.js & Leaflet -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="feedback.css" />
+
+    <!-- EmailJS CDN -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    ></script>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <img
+            src="./img/logo.png"
+            alt="Climate Portal Logo"
+            class="logo-image"
+          />
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="overview.html" class="active">Overview</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav" id="mobileNav">
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="overview.html" class="active">Overview</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Overview Section -->
+      <div class="section-title" id="research">
+        <h2>Overview</h2>
+      </div>
+
+      <div class="info-sections">
+        <div class="info-card animate-text animate-delay-3">
+          <div class="info-header">
+            <h3>Climate Change Overview for Pakistan</h3>
+          </div>
+          <div class="info-content">
+            <div class="overview-section">
+              <h4>Current Climate Status</h4>
+              <p>
+                Pakistan is among the countries most vulnerable to climate
+                change impacts. The country contributes less than 1% of global
+                greenhouse gas emissions but faces disproportionate
+                consequences. Our monitoring system tracks key indicators
+                including:
+              </p>
+              <ul>
+                <li>
+                  <strong>Greenhouse Gas Emissions:</strong> CO₂, CH₄, and N₂O
+                  levels across all four provinces
+                </li>
+                <li>
+                  <strong>Temperature Trends:</strong> Historical temperature
+                  data from 1947-2024
+                </li>
+                <li>
+                  <strong>Glacial Monitoring:</strong> Over 7,000 glaciers
+                  tracked across the northern regions
+                </li>
+              </ul>
+            </div>
+
+            <div class="overview-section">
+              <h4>Key Findings</h4>
+              <p>
+                Our analysis of historical data reveals several critical trends:
+              </p>
+              <ul>
+                <li>Average temperatures have increased by 0.6°C since 1960</li>
+                <li>CO₂ emissions have grown exponentially since the 1950s</li>
+                <li>
+                  Methane emissions from agriculture and livestock continue to
+                  rise
+                </li>
+                <li>Glacial retreat rate has accelerated in recent decades</li>
+              </ul>
+            </div>
+
+            <div class="overview-section">
+              <h4>Provincial Variations</h4>
+              <p>
+                Climate change impacts vary significantly across Pakistan's
+                provinces:
+              </p>
+              <ul>
+                <li>
+                  <strong>Punjab:</strong> Highest emissions due to industrial
+                  activity and dense population
+                </li>
+                <li>
+                  <strong>Sindh:</strong> Coastal vulnerability and urban heat
+                  island effects
+                </li>
+                <li>
+                  <strong>KPK:</strong> Glacial retreat and mountain ecosystem
+                  changes
+                </li>
+                <li>
+                  <strong>Balochistan:</strong> Extreme temperature variations
+                  and water scarcity
+                </li>
+              </ul>
+            </div>
+
+            <div class="overview-section">
+              <h4>Future Projections</h4>
+              <p>Based on current trends and climate models, Pakistan faces:</p>
+              <ul>
+                <li>Further temperature increases of 1.5-2°C by 2050</li>
+                <li>Continued glacial retreat affecting water security</li>
+                <li>Increased frequency of extreme weather events</li>
+                <li>Growing challenges for agriculture and food security</li>
+              </ul>
+            </div>
+
+            <div class="overview-section">
+              <h4>Mitigation and Adaptation</h4>
+              <p>
+                Pakistan is implementing various strategies to address climate
+                change:
+              </p>
+              <ul>
+                <li>
+                  Clean Green Pakistan Initiative and tree plantation campaigns
+                </li>
+                <li>
+                  Renewable energy targets and solar/wind power development
+                </li>
+                <li>Climate-resilient agriculture practices</li>
+                <li>Early warning systems for extreme weather events</li>
+                <li>
+                  International cooperation through climate finance mechanisms
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Developer Identity Card -->
+        <div class="developer-card">
+          <img
+            src="img/developer.jpg"
+            alt="Developer Image"
+            class="developer-image"
+          />
+          <div class="developer-info">
+            <p><strong>Name:</strong> Sanobar Hussain</p>
+            <p><strong>Roll no:</strong> BC-32(B)U/21</p>
+            <p><strong>Email:</strong> sanobarhussain8@gmail.com</p>
+            <p><strong>Supervisor:</strong> Dr. Tabinda Salam</p>
+            <p class="university-name">
+              <strong>Shaheed Benazir Woman University Peshawar</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Pak ClimateChangeAnalyzer</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Advanced climate analytics platform for researchers and
+              professionals. Providing accurate, real-time data with powerful
+              visualization tools for Pakistan's climate monitoring.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="causes.html">Causes</a></li>
+              <li><a href="effects.html">Effects</a></li>
+              <li><a href="overview.html">Overview</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Data Sources</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="causes.html">GHG Emissions</a></li>
+              <li><a href="causes.html">Temperature Data</a></li>
+              <li><a href="causes.html">Glacier Monitoring</a></li>
+              <li><a href="overview.html">Climate Analysis</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              For research collaboration and data access inquiries, please reach
+              out to our team.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Pak ClimateChangeAnalyzer. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Feedback Button and Popup -->
+    <div class="feedback-container">
+      <button id="feedbackBtn" class="feedback-btn">
+        <i class="fas fa-comments"></i> Feedback
+      </button>
+      <div id="feedbackPopup" class="feedback-popup">
+        <div class="feedback-popup-content">
+          <div class="feedback-header">
+            <h3>Share Your Feedback</h3>
+            <button class="close-btn"><i class="fas fa-times"></i></button>
+          </div>
+          <form id="feedback-form" class="feedback-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                type="text"
+                id="name"
+                required
+                placeholder="Enter your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                required
+                placeholder="your@email.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Overall Satisfaction</label>
+              <div class="star-rating-container">
+                <div class="star-rating">
+                  <input type="radio" id="star5" name="rating" value="5" />
+                  <label for="star5" title="5 stars">★</label>
+                  <input type="radio" id="star4" name="rating" value="4" />
+                  <label for="star4" title="4 stars">★</label>
+                  <input type="radio" id="star3" name="rating" value="3" />
+                  <label for="star3" title="3 stars">★</label>
+                  <input type="radio" id="star2" name="rating" value="2" />
+                  <label for="star2" title="2 stars">★</label>
+                  <input type="radio" id="star1" name="rating" value="1" />
+                  <label for="star1" title="1 star">★</label>
+                </div>
+                <div class="star-rating-text"></div>
+              </div>
+            </div>
+            <div class="form-group1">
+              <label for="comments">Your Feedback</label>
+              <textarea
+                id="comments"
+                rows="4"
+                required
+                placeholder="Please share your thoughts..."
+              ></textarea>
+            </div>
+            <div class="form-group2">
+              <label>Would you recommend us?</label>
+              <div class="recommend-options">
+                <label>
+                  <input
+                    type="radio"
+                    name="recommend"
+                    value="yes, Definitely"
+                    required
+                  />
+                  Yes, definitely
+                </label>
+                <label>
+                  <input type="radio" name="recommend" value="Maybe" />
+                  Maybe
+                </label>
+                <label>
+                  <input type="radio" name="recommend" value="No" />
+                  No
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="submit-feedback-btn">
+              Submit Feedback
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading-indicator">
+      <div class="spinner"></div>
+      <p>Loading climate data...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Error loading data. Please check your connection.</span>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="feedback.js"></script>
+  </body>
+</html>

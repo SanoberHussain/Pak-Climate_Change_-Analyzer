@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temperature - Pak ClimateChangeAnalyzer</title>
+    <!-- Chart.js & Leaflet -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="feedback.css" />
+
+    <!-- EmailJS CDN -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    ></script>
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <img
+            src="./img/logo.png"
+            alt="Climate Portal Logo"
+            class="logo-image"
+          />
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav" id="mobileNav">
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Temperature Section -->
+      <div class="section-title">
+        <h2 class="animate-text">Temperature Trends</h2>
+        <p class="section-subtitle">
+          Historical temperature data and trends across Pakistan's provinces
+          from 1947-2024
+        </p>
+      </div>
+
+      <!-- Enhanced Climate Data Analysis -->
+      <div class="features-grid">
+        <div class="feature-card ghg-card">
+          <div class="feature-header">
+            <i class="fas fa-thermometer-half"></i>
+            <h3>Temperature Data Analysis</h3>
+          </div>
+          <div class="feature-content">
+            <p class="feature-subtitle">
+              Explore detailed temperature trends and patterns across Pakistan's
+              provinces
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+              <button class="tab-btn active" data-tab="temperature-graph-tab">
+                Graph Analysis
+              </button>
+              <button class="tab-btn" data-tab="temperature-map-tab">
+                Provincial Map
+              </button>
+            </div>
+
+            <!-- Temperature Graph Tab -->
+            <div id="temperature-graph-tab" class="tab-content active">
+              <h3 class="feature-title">Provincial Temperature Data</h3>
+              <div class="chart-container">
+                <div class="chart-sidebar">
+                  <div class="filter-section">
+                    <h4><i class="fas fa-filter"></i> Filters</h4>
+                    <div class="filter-group">
+                      <label for="temperatureStartYear">Start Year</label>
+                      <select
+                        id="temperatureStartYear"
+                        class="chart-select"
+                      ></select>
+                    </div>
+                    <div class="filter-group">
+                      <label for="temperatureEndYear">End Year</label>
+                      <select
+                        id="temperatureEndYear"
+                        class="chart-select"
+                      ></select>
+                    </div>
+                    <div class="filter-group">
+                      <label for="temperatureProvince">Province</label>
+                      <select id="temperatureProvince" class="chart-select">
+                        <option value="all">All Pakistan</option>
+                        <option value="punjab">Punjab</option>
+                        <option value="sindh">Sindh</option>
+                        <option value="kpk">KPK</option>
+                        <option value="balochistan">Balochistan</option>
+                      </select>
+                    </div>
+                    <div class="filter-group">
+                      <label>Chart Options</label>
+                      <select id="temperatureChartType" class="chart-select">
+                        <option value="line">Line Chart</option>
+                        <option value="area">Area Chart</option>
+                        <option value="bar">Bar Chart</option>
+                      </select>
+                      <div class="checkbox-option">
+                        <input type="checkbox" id="showTemperatureTrendline" />
+                        <label for="showTemperatureTrendline"
+                          >Show Trendline</label
+                        >
+                      </div>
+                    </div>
+                    <div class="filter-group">
+                      <label>Export Data</label>
+                      <button class="export-btn" id="exportTemperatureBtn">
+                        <i class="fas fa-download"></i> Export CSV
+                      </button>
+                      <button class="share-btn" id="shareTemperatureBtn">
+                        <i class="fas fa-share"></i> Share Data
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-main">
+                  <div class="chart-wrapper">
+                    <canvas id="temperatureChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Temperature Map Tab -->
+            <div id="temperature-map-tab" class="tab-content">
+              <h3 class="feature-title">Pakistan Temperature Map</h3>
+              <div class="map-controls">
+                <div class="year-selector">
+                  <label for="temperatureYearSelect">Select Year:</label>
+                  <select
+                    id="temperatureYearSelect"
+                    class="year-dropdown"
+                  ></select>
+                </div>
+              </div>
+              <div
+                id="temperatureMapLegendContainer"
+                class="map-legend-container"
+              ></div>
+              <div
+                id="temperatureMap"
+                style="
+                  height: 500px;
+                  border-radius: 8px;
+                  overflow: hidden;
+                  position: relative;
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Pak ClimateChangeAnalyzer</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Advanced climate analytics platform for researchers and
+              professionals. Providing accurate, real-time data with powerful
+              visualization tools for Pakistan's climate monitoring.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="causes.html">Causes</a></li>
+              <li><a href="effects.html">Effects</a></li>
+              <li><a href="overview.html">Overview</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Data Sources</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="emission.html">GHG Emissions</a></li>
+              <li><a href="temperature.html">Temperature Data</a></li>
+              <li><a href="glacier.html">Glacier Monitoring</a></li>
+              <li><a href="overview.html">Climate Analysis</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              For research collaboration and data access inquiries, please reach
+              out to our team.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Pak ClimateChangeAnalyzer. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Loading Indicator -->
+    <div class="loading-indicator">
+      <div class="spinner"></div>
+      <p>Loading climate data...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Error loading data. Please check your connection.</span>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="feedback.js"></script>
+  </body>
+</html>

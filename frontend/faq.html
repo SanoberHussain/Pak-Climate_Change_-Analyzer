@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ - Pak ClimateChangeAnalyzer</title>
+    <!-- Chart.js & Leaflet -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="feedback.css" />
+
+    <!-- EmailJS CDN -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    ></script>
+  </head>
+  <body>
+    <!-- Header Section -->
+     <header>
+      <div class="container header-content">
+        <div class="logo">
+          <img
+            src="./img/logo.png"
+            alt="Climate Portal Logo"
+            class="logo-image"
+          />
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faq.html"class="active">FAQ</a></li>
+          </ul>
+        </nav>
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav" id="mobileNav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faq.html" class="active">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- FAQ Section -->
+      <section id="faq" class="faq">
+        <div class="container">
+          <div class="section-title">
+            <h2 class="animate-text">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-container">
+            <div class="faq-item animate-text animate-delay-1">
+              <div class="faq-question">
+                <span>How do I access the climate data?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  All climate data is accessible through the Pak Climate Change
+                  Analyzer's interactive dashboard. Users can view greenhouse
+                  gas emissions, temperature trends, and glacier data via maps
+                  and charts. The data is regularly updated and sourced from
+                  trusted climate monitoring institutions in Pakistan.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item animate-text animate-delay-2">
+              <div class="faq-question">
+                <span>What sources do you use for your climate data?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  The data is gathered from authoritative sources including the
+                  Pakistan Meteorological Department, World Bank Climate
+                  Knowledge Portal, GLIMS glacier inventory, and regional
+                  climate monitoring stations. All datasets are verified and
+                  cross-checked for accuracy.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item animate-text animate-delay-3">
+              <div class="faq-question">
+                <span>Can I download the data for offline analysis?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Currently, data is available for viewing through the web
+                  interface only. For research or bulk data requests, interested
+                  users are encouraged to contact the PCCA team. Data export
+                  features for registered users are planned for future
+                  implementation.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item animate-text animate-delay-4">
+              <div class="faq-question">
+                <span>How frequently is the data updated?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Temperature and greenhouse gas emission data are updated
+                  annually according to official reports. Glacier data updates
+                  depend on new satellite imagery and field surveys. Where
+                  available, real-time weather data updates occur hourly.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item animate-text animate-delay-1">
+              <div class="faq-question">
+                <span>Do you offer API access to your data?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Yes, API access is provided for researchers and developers.
+                  The REST API includes endpoints for glacier, temperature, and
+                  emissions data. Interested parties should contact PCCA to
+                  receive API documentation and access credentials.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Pak ClimateChangeAnalyzer</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Advanced climate analytics platform for researchers and
+              professionals. Providing accurate, real-time data with powerful
+              visualization tools for Pakistan's climate monitoring.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="causes.html">Causes</a></li>
+              <li><a href="effects.html">Effects</a></li>
+              <li><a href="overview.html">Overview</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Data Sources</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="causes.html">GHG Emissions</a></li>
+              <li><a href="causes.html">Temperature Data</a></li>
+              <li><a href="causes.html">Glacier Monitoring</a></li>
+              <li><a href="overview.html">Climate Analysis</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              For research collaboration and data access inquiries, please reach
+              out to our team.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Pak ClimateChangeAnalyzer. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Feedback Button and Popup -->
+    <div class="feedback-container">
+      <button id="feedbackBtn" class="feedback-btn">
+        <i class="fas fa-comments"></i> Feedback
+      </button>
+      <div id="feedbackPopup" class="feedback-popup">
+        <div class="feedback-popup-content">
+          <div class="feedback-header">
+            <h3>Share Your Feedback</h3>
+            <button class="close-btn"><i class="fas fa-times"></i></button>
+          </div>
+          <form id="feedback-form" class="feedback-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                type="text"
+                id="name"
+                required
+                placeholder="Enter your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                required
+                placeholder="your@email.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Overall Satisfaction</label>
+              <div class="star-rating-container">
+                <div class="star-rating">
+                  <input type="radio" id="star5" name="rating" value="5" />
+                  <label for="star5" title="5 stars">★</label>
+                  <input type="radio" id="star4" name="rating" value="4" />
+                  <label for="star4" title="4 stars">★</label>
+                  <input type="radio" id="star3" name="rating" value="3" />
+                  <label for="star3" title="3 stars">★</label>
+                  <input type="radio" id="star2" name="rating" value="2" />
+                  <label for="star2" title="2 stars">★</label>
+                  <input type="radio" id="star1" name="rating" value="1" />
+                  <label for="star1" title="1 star">★</label>
+                </div>
+                <div class="star-rating-text"></div>
+              </div>
+            </div>
+            <div class="form-group1">
+              <label for="comments">Your Feedback</label>
+              <textarea
+                id="comments"
+                rows="4"
+                required
+                placeholder="Please share your thoughts..."
+              ></textarea>
+            </div>
+            <div class="form-group2">
+              <label>Would you recommend us?</label>
+              <div class="recommend-options">
+                <label>
+                  <input
+                    type="radio"
+                    name="recommend"
+                    value="yes, Definitely"
+                    required
+                  />
+                  Yes, definitely
+                </label>
+                <label>
+                  <input type="radio" name="recommend" value="Maybe" />
+                  Maybe
+                </label>
+                <label>
+                  <input type="radio" name="recommend" value="No" />
+                  No
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="submit-feedback-btn">
+              Submit Feedback
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading-indicator">
+      <div class="spinner"></div>
+      <p>Loading climate data...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Error loading data. Please check your connection.</span>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="feedback.js"></script>
+  </body>
+</html>

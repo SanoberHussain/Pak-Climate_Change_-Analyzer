@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Effects - Pak ClimateChangeAnalyzer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="feedback.css" />
+    <link rel="stylesheet" href="effects.css" />
+
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <img
+            src="./img/logo.png"
+            alt="Climate Portal Logo"
+            class="logo-image"
+          />
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html" class="active">Effects</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav class="mobile-nav" id="mobileNav">
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html" class="active">Effects</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="section-title" id="reports">
+        <h2 class="animate-text">Climate Change Effects in Pakistan</h2>
+      </div>
+
+      <div class="effects-filters-container">
+        <div class="filter-section">
+          <h3><i class="fas fa-filter"></i> Filter by Severity</h3>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-severity="all">
+              <i class="fas fa-globe"></i> All Severity
+            </button>
+            <button class="filter-btn" data-severity="high">
+              <i class="fas fa-exclamation-triangle"></i> High Impact
+            </button>
+            <button class="filter-btn" data-severity="medium">
+              <i class="fas fa-exclamation"></i> Medium Impact
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3><i class="fas fa-map-marked-alt"></i> Filter by Province</h3>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-province="all">
+              <i class="fas fa-flag"></i> All Provinces
+            </button>
+            <button class="filter-btn" data-province="kpk">
+              <i class="fas fa-mountain"></i> KPK
+            </button>
+            <button class="filter-btn" data-province="punjab">
+              <i class="fas fa-wheat-awn"></i> Punjab
+            </button>
+            <button class="filter-btn" data-province="sindh">
+              <i class="fas fa-water"></i> Sindh
+            </button>
+            <button class="filter-btn" data-province="balochistan">
+              <i class="fas fa-mountain"></i> Balochistan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <style>
+        .effects-summary {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
+          padding: 1.5rem 0;
+          max-width: 1400px;
+          margin: 0 auto;
+        }
+
+        .summary-card {
+          background: white;
+          border-radius: 16px;
+          padding: 2rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          border: 1px solid rgba(0, 0, 0, 0.05);
+          min-height: 220px;
+        }
+
+        .summary-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .summary-icon {
+          width: 64px;
+          height: 64px;
+          border-radius: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.75rem;
+          color: white;
+          margin-bottom: 1.5rem;
+          background: var(
+            --icon-gradient,
+            linear-gradient(135deg, #2196f3, #1976d2)
+          );
+        }
+
+        .summary-content h4 {
+          color: #2c3e50;
+          font-size: 1.1rem;
+          margin-bottom: 0.75rem;
+          font-weight: 600;
+        }
+
+        .summary-number {
+          display: block;
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: #1e3a8a;
+          margin-bottom: 0.75rem;
+          line-height: 1.2;
+        }
+
+        .summary-detail {
+          font-size: 0.95rem;
+          color: #666;
+          line-height: 1.5;
+        }
+
+        /* Fourth and Fifth cards in second row */
+        .summary-card:nth-child(4),
+        .summary-card:nth-child(5) {
+          grid-column: span 1.5;
+        }
+
+        /* Icon gradients */
+        .summary-card:nth-child(1) .summary-icon {
+          --icon-gradient: linear-gradient(135deg, #4caf50, #45a049);
+        }
+        .summary-card:nth-child(2) .summary-icon {
+          --icon-gradient: linear-gradient(135deg, #e91e63, #d81b60);
+        }
+        .summary-card:nth-child(3) .summary-icon {
+          --icon-gradient: linear-gradient(135deg, #2196f3, #1976d2);
+        }
+        .summary-card:nth-child(4) .summary-icon {
+          --icon-gradient: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+        .summary-card:nth-child(5) .summary-icon {
+          --icon-gradient: linear-gradient(135deg, #9c27b0, #7b1fa2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+          .effects-summary {
+            grid-template-columns: repeat(3, 1fr);
+            padding: 1rem;
+          }
+
+          .summary-card:nth-child(4),
+          .summary-card:nth-child(5) {
+            grid-column: span 1;
+          }
+
+          .summary-card {
+            padding: 1.5rem;
+            min-height: 200px;
+          }
+
+          .summary-icon {
+            width: 56px;
+            height: 56px;
+            font-size: 1.5rem;
+          }
+
+          .summary-number {
+            font-size: 2rem;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .effects-summary {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+          }
+
+          .summary-card {
+            padding: 1.25rem;
+            min-height: 180px;
+          }
+
+          .summary-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+          }
+
+          .summary-content h4 {
+            font-size: 1rem;
+          }
+
+          .summary-number {
+            font-size: 1.75rem;
+          }
+
+          .summary-detail {
+            font-size: 0.9rem;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .effects-summary {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+          }
+
+          .summary-card {
+            min-height: auto;
+            padding: 1.5rem;
+          }
+
+          .summary-icon {
+            width: 52px;
+            height: 52px;
+          }
+
+          .summary-number {
+            font-size: 2rem;
+          }
+        }
+      </style>
+
+      <div class="effects-summary">
+        <div class="summary-card">
+          <div class="summary-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="summary-content">
+            <h4>Total Homes Affected</h4>
+            <span class="summary-number">38,650+</span>
+            <p class="summary-detail">Across all flood events</p>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-icon">
+            <i class="fas fa-heart-broken"></i>
+          </div>
+          <div class="summary-content">
+            <h4>Lives Lost</h4>
+            <span class="summary-number">151,200+</span>
+            <p class="summary-detail">Due to flood-related incidents</p>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-icon">
+            <i class="fas fa-people-carry"></i>
+          </div>
+          <div class="summary-content">
+            <h4>People Displaced</h4>
+            <span class="summary-number">315,200+</span>
+            <p class="summary-detail">Forced to relocate</p>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-icon">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+          <div class="summary-content">
+            <h4>Economic Loss</h4>
+            <span class="summary-number">$30B+</span>
+            <p class="summary-detail">Total estimated damage</p>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="summary-content">
+            <h4>Major Events</h4>
+            <span class="summary-number">25+</span>
+            <p class="summary-detail">Significant flood events</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🌊 Flood Impact Graph Section -->
+      <section class="flood-graph-section">
+        <div class="graph-header">
+          <h2 class="animate-text">
+            <i class="fas fa-house-damage"></i> Flood Impact on Housing Over
+            Time
+          </h2>
+          <p class="graph-subtitle">
+            Total houses affected by floods across Pakistan annually. Hover/tap
+            on the graph for details.
+          </p>
+        </div>
+
+        <div class="graph-container">
+          <div class="canvas-container">
+            <canvas id="floodChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .flood-graph-section {
+          background: linear-gradient(145deg, #f9fafb, #eef2ff);
+          border-radius: 16px;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+          padding: 1.5rem;
+          margin: 2rem 0;
+          text-align: center;
+        }
+
+        @media (min-width: 768px) {
+          .flood-graph-section {
+            padding: 2.5rem;
+          }
+        }
+
+        .graph-header {
+          margin-bottom: 1.5rem;
+        }
+
+        .graph-header h2 {
+          font-size: 1.25rem;
+          color: #1e3a8a;
+          margin-bottom: 0.75rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+          .graph-header h2 {
+            font-size: 1.8rem;
+          }
+        }
+
+        .graph-header h2 i {
+          color: #2196f3;
+        }
+
+        .graph-subtitle {
+          color: #4b5563;
+          max-width: 700px;
+          margin: 0 auto;
+          font-size: 0.875rem;
+          line-height: 1.5;
+          padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+          .graph-subtitle {
+            font-size: 1rem;
+          }
+        }
+
+        .graph-container {
+          background: #ffffff;
+          border-radius: 12px;
+          padding: 0.75rem;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+          overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+          .graph-container {
+            padding: 1.5rem;
+          }
+        }
+
+        .canvas-container {
+          position: relative;
+          width: 100%;
+          height: 300px;
+        }
+
+        @media (min-width: 768px) {
+          .canvas-container {
+            height: 450px;
+          }
+        }
+
+        #floodChart {
+          width: 100% !important;
+          height: 100% !important;
+        }
+      </style>
+
+      <script>
+        fetch("flood.json")
+          .then((response) => response.json())
+          .then((data) => {
+            // Group data by year and calculate totals
+            const groupedByYear = {};
+            let maxTotal = 0;
+
+            data.forEach((entry) => {
+              if (!groupedByYear[entry.year]) {
+                groupedByYear[entry.year] = {
+                  total: 0,
+                  districts: [],
+                };
+              }
+              groupedByYear[entry.year].total += entry.houses_total;
+              groupedByYear[entry.year].districts.push({
+                name: entry.district_or_city,
+                total: entry.houses_total,
+              });
+
+              if (groupedByYear[entry.year].total > maxTotal) {
+                maxTotal = groupedByYear[entry.year].total;
+              }
+            });
+
+            const years = Object.keys(groupedByYear)
+              .map(Number)
+              .sort((a, b) => a - b);
+
+            const totals = years.map((year) => groupedByYear[year].total);
+
+            // Get top 3 most affected cities for each year
+            const topCitiesByYear = {};
+            for (const year in groupedByYear) {
+              const top3 = groupedByYear[year].districts
+                .sort((a, b) => b.total - a.total)
+                .slice(0, 3)
+                .map((d) => `${d.name} (${d.total.toLocaleString()})`);
+              topCitiesByYear[year] = top3;
+            }
+
+            const ctx = document.getElementById("floodChart").getContext("2d");
+
+            // Check if we're on mobile
+            const isMobile = window.innerWidth < 768;
+
+            new Chart(ctx, {
+              type: "line",
+              data: {
+                labels: years,
+                datasets: [
+                  {
+                    label: "Houses Affected",
+                    data: totals,
+                    borderColor: "#2196F3",
+                    backgroundColor: "rgba(33, 150, 243, 0.1)",
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: isMobile ? 2 : 3,
+                    pointRadius: isMobile ? 3 : 4,
+                    pointHoverRadius: isMobile ? 5 : 7,
+                    pointBackgroundColor: "#1976D2",
+                    pointBorderColor: "#fff",
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                  mode: "nearest",
+                  axis: "x",
+                  intersect: false,
+                },
+                plugins: {
+                  tooltip: {
+                    backgroundColor: "#fff",
+                    titleColor: "#1e3a8a",
+                    bodyColor: "#111827",
+                    borderColor: "#2196F3",
+                    borderWidth: 1,
+                    padding: isMobile ? 8 : 12,
+                    bodyFont: {
+                      size: isMobile ? 12 : 14,
+                    },
+                    titleFont: {
+                      size: isMobile ? 13 : 15,
+                    },
+                    callbacks: {
+                      title: (ctx) => `Year ${ctx[0].label}`,
+                      label: (ctx) => {
+                        const value = ctx.parsed.y;
+                        return `Houses Affected: ${value.toLocaleString()}`;
+                      },
+                      afterLabel: (ctx) => {
+                        const year = ctx.label;
+                        const areas = topCitiesByYear[year] || [];
+                        return [
+                          "",
+                          "Most Affected Areas:",
+                          ...areas.map((area, i) => `${i + 1}. ${area}`),
+                        ];
+                      },
+                    },
+                  },
+                  legend: {
+                    display: false,
+                  },
+                  title: {
+                    display: false,
+                  },
+                },
+                scales: {
+                  x: {
+                    grid: {
+                      display: false,
+                    },
+                    ticks: {
+                      color: "#374151",
+                      font: {
+                        size: isMobile ? 10 : 12,
+                      },
+                      maxRotation: isMobile ? 45 : 0,
+                    },
+                  },
+                  y: {
+                    grid: {
+                      color: "rgba(156,163,175,0.1)",
+                    },
+                    ticks: {
+                      color: "#374151",
+                      font: {
+                        size: isMobile ? 10 : 12,
+                      },
+                      callback: (val) => {
+                        if (val >= 1000000) {
+                          return (val / 1000000).toFixed(1) + "M";
+                        }
+                        if (val >= 1000) {
+                          return (val / 1000).toFixed(0) + "K";
+                        }
+                        return val;
+                      },
+                    },
+                    beginAtZero: true,
+                  },
+                },
+              },
+            });
+
+            // Add resize handler for responsiveness
+            window.addEventListener("resize", () => {
+              const newIsMobile = window.innerWidth < 768;
+              if (newIsMobile !== isMobile) {
+                location.reload();
+              }
+            });
+          })
+          .catch((err) => {
+            console.error("Error loading flood.json:", err);
+            const container = document.querySelector(".graph-container");
+            container.innerHTML = `
+              <div class="error-state">
+                <i class="fas fa-exclamation-circle"></i>
+                <p>Unable to load flood impact data. Please try again later.</p>
+              </div>
+            `;
+          });
+      </script>
+
+      <div class="overview-layout">
+        <div class="sidebar-menu">
+          <div class="menu-header">
+            <i class="fas fa-chart-line"></i>
+            <h3>Climate Change Overview for Pakistan</h3>
+          </div>
+
+          <div class="menu-items">
+            <div class="menu-category">
+              <div class="category-header" data-category="kpk">
+                <i class="fas fa-mountain"></i>
+                <span>KPK</span>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+              <div class="submenu" id="kpk-submenu">
+                <!-- Districts will be dynamically generated from window.districtData -->
+              </div>
+            </div>
+
+            <div class="menu-category">
+              <div class="category-header" data-category="punjab">
+                <i class="fas fa-wheat-awn"></i>
+                <span>PUNJAB</span>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+              <div class="submenu" id="punjab-submenu">
+                <!-- Districts will be dynamically generated from window.districtData -->
+              </div>
+            </div>
+
+            <div class="menu-category">
+              <div class="category-header" data-category="sindh">
+                <i class="fas fa-water"></i>
+                <span>SINDH</span>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+              <div class="submenu" id="sindh-submenu">
+                <!-- Districts will be dynamically generated from window.districtData -->
+              </div>
+            </div>
+
+            <div class="menu-category">
+              <div class="category-header" data-category="balochistan">
+                <i class="fas fa-mountain"></i>
+                <span>BALOCHISTAN</span>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+              <div class="submenu" id="balochistan-submenu">
+                <!-- Districts will be dynamically generated from window.districtData -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-area">
+          <div class="district-info" id="district-info">
+            <div class="info-header">
+              <h3>Select a District to View Flood Impact Details</h3>
+              <p>
+                Choose any district from the left menu to see detailed flood
+                impact information
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-sections">
+        <div class="effect-card animate-text animate-delay-2">
+          <div class="effect-header"></div>
+          <div class="effects-grid">
+            <div class="effect-item">
+              <i class="fas fa-thermometer-three-quarters"></i>
+              <h4>Rising Temperatures</h4>
+              <p>
+                Pakistan has experienced a significant increase in average
+                temperatures over the past decades. The data shows consistent
+                warming trends across all provinces, with Punjab and Sindh
+                showing the most pronounced increases.
+              </p>
+            </div>
+            <div class="effect-item">
+              <i class="fas fa-mountain"></i>
+              <h4>Glacial Retreat</h4>
+              <p>
+                The Karakoram, Hindukush, and Himalayan glaciers are retreating
+                at an alarming rate. Our glacier monitoring data shows over
+                7,000 glaciers in Pakistan, many of which are experiencing rapid
+                melting due to rising temperatures.
+              </p>
+            </div>
+            <div class="effect-item">
+              <i class="fas fa-cloud-rain"></i>
+              <h4>Extreme Weather Events</h4>
+              <p>
+                Increased frequency of extreme weather events including floods,
+                droughts, and heatwaves. The 2022 floods affected over 33
+                million people, highlighting Pakistan's vulnerability to climate
+                change.
+              </p>
+            </div>
+            <div class="effect-item">
+              <i class="fas fa-seedling"></i>
+              <h4>Agricultural Impact</h4>
+              <p>
+                Climate change is severely affecting Pakistan's agriculture
+                sector, which employs 40% of the population. Changing
+                precipitation patterns and rising temperatures are reducing crop
+                yields and threatening food security.
+              </p>
+            </div>
+            <div class="effect-item">
+              <i class="fas fa-tint"></i>
+              <h4>Water Scarcity</h4>
+              <p>
+                Glacial melt and changing precipitation patterns are affecting
+                water availability. Pakistan is approaching water scarcity with
+                per capita water availability dropping below 1,000 cubic meters
+                annually.
+              </p>
+            </div>
+            <div class="effect-item">
+              <i class="fas fa-heartbeat"></i>
+              <h4>Health Impacts</h4>
+              <p>
+                Rising temperatures and extreme weather events are increasing
+                heat-related illnesses, vector-borne diseases, and respiratory
+                problems. Air quality deterioration due to increased emissions
+                compounds these health challenges.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="effects-tab-contents">
+          <div class="effects-tabs">
+            <button class="effect-tab-btn active" data-effect="natural">
+              <h3>Carbon Dioxide (CO₂)</h3>
+            </button>
+            <button class="effect-tab-btn" data-effect="economic">
+              <h3>Nitrous Oxide (N₂O)</h3>
+            </button>
+            <button class="effect-tab-btn" data-effect="social">
+              <h3>Methane (CH₄)</h3>
+            </button>
+            <button class="effect-tab-btn" data-effect="environmental">
+              <h3>Glacier</h3>
+            </button>
+          </div>
+          <div class="effect-content active" id="natural-content">
+            <div class="gas-section">
+              <div class="gas-info">
+                <div class="info-block">
+                  <h5>Origin</h5>
+                  <p>
+                    Carbon dioxide is a naturally occurring gas, produced by
+                    processes such as animal respiration, decomposition of
+                    plants, and volcanic eruptions. However, the largest
+                    contribution comes from human activities, especially the
+                    burning of fossil fuels like coal, oil, and gas,
+                    deforestation, and cement production.
+                  </p>
+                </div>
+                <div class="info-block">
+                  <h5>Effects</h5>
+                  <p>
+                    Excess CO₂ traps heat in the Earth's atmosphere, leading to
+                    the greenhouse effect. This causes global warming, melting
+                    glaciers, rising sea levels, and changing weather patterns —
+                    such as more intense droughts, floods, and unpredictable
+                    seasons.
+                  </p>
+                </div>
+                <div class="info-block">
+                  <h5>Control Methods</h5>
+                  <p>
+                    To reduce CO₂, we can: use renewable energy (like solar or
+                    wind), plant more trees which absorb CO₂, reduce car use and
+                    promote public transportation, and improve energy efficiency
+                    in homes and industries.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="effect-content" id="economic-content">
+            <div class="gas-section">
+              <h4></h4>
+              <div class="gas-info">
+                <div class="info-block">
+                  <h5>Origin</h5>
+                  <p>
+                    N₂O is produced naturally by microorganisms in soil and
+                    oceans, but human use of nitrogen-based fertilizers is the
+                    biggest contributor. It is also released from animal waste,
+                    industries, and wastewater treatment plants.
+                  </p>
+                </div>
+                <div class="info-block">
+                  <h5>Effects</h5>
+                  <p>
+                    N₂O is 300 times more powerful than CO₂ in causing global
+                    warming. It also damages the ozone layer, which protects
+                    Earth from harmful ultraviolet radiation.
+                  </p>
+                </div>
+                <div class="info-block">
+                  <h5>Control Methods</h5>
+                  <p>
+                    Use fertilizers carefully and only when needed (precision
+                    farming), apply nitrification inhibitors to reduce
+                    emissions, treat animal waste properly, encourage organic
+                    farming and soil health practices.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="effect-content" id="social-content">
+            <div class="gas-section">
+              <h4></h4>
+              <div class="gas-info">
+                <div class="info-block">
+                  <h5>Origin</h5>
+                  <p>
+                    Methane is a highly powerful greenhouse gas. Naturally, it
+                    is produced by wetlands, termites, and oceanic processes.
+                    But human activities are the main reason for the increase —
+                    especially from livestock (like cows), rice paddies, and
+                    landfills.
+                  </p>
+                </div>
+                <div class="info-block">
+                  <h5>Effects</h5>
+                  <p>
+                    Methane is 80 times more powerful than CO₂ in trapping heat
+                    over a 20-year period. It contributes to rapid Arctic ice
+                    melting and ground-level ozone formation, which harms human
+                    health.
+                  </p>
+                </div>
+                <div class="info-block">
+                  <h5>Control Methods</h5>
+                  <p>
+                    Improve livestock feeding practices, capture methane from
+                    landfills and use it as energy, repair leaking gas
+                    pipelines, use modern water management in rice farming
+                    (Alternate Wetting and Drying method).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="effect-content" id="environmental-content">
+            <h3></h3>
+            <div class="gas-section">
+              <div class="gas-info">
+                <div class="info-block">
+                  <h5>Origin</h5>
+                  <p>
+                    Glaciers form over hundreds of years from layers of
+                    compacted snow. They are mainly found in high mountain
+                    regions and polar areas, and they store a large amount of
+                    the Earth's freshwater.
+                  </p>
+                </div>
+                <div class="info-block">
+                  <h5>Effects</h5>
+                  <p>
+                    Melting glaciers lead to rising sea levels, flooding in
+                    coastal areas, water shortages for regions that depend on
+                    glacier-fed rivers, increased risk of landslides and glacial
+                    lake bursts.
+                  </p>
+                </div>
+                <div class="info-block">
+                  <h5>Control Methods</h5>
+                  <p>
+                    Reduce the emission of CO₂, CH₄, and N₂O, monitor glaciers
+                    with satellite and ground-based systems, protect mountain
+                    ecosystems and glacier-fed rivers, promote climate education
+                    and international cooperation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Pak ClimateChangeAnalyzer</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Advanced climate analytics platform for researchers and
+              professionals. Providing accurate, real-time data with powerful
+              visualization tools for Pakistan's climate monitoring.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="causes.html">Causes</a></li>
+              <li><a href="effects.html">Effects</a></li>
+              <li><a href="overview.html">Overview</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Data Sources</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="causes.html">GHG Emissions</a></li>
+              <li><a href="causes.html">Temperature Data</a></li>
+              <li><a href="causes.html">Glacier Monitoring</a></li>
+              <li><a href="overview.html">Climate Analysis</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              For research collaboration and data access inquiries, please reach
+              out to our team.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Pak ClimateChangeAnalyzer. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="feedback-container">
+      <button id="feedbackBtn" class="feedback-btn">
+        <i class="fas fa-comments"></i> Feedback
+      </button>
+      <div id="feedbackPopup" class="feedback-popup">
+        <div class="feedback-popup-content">
+          <div class="feedback-header">
+            <h3>Share Your Feedback</h3>
+            <button class="close-btn"><i class="fas fa-times"></i></button>
+          </div>
+          <form id="feedback-form" class="feedback-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                type="text"
+                id="name"
+                required
+                placeholder="Enter your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                required
+                placeholder="your@email.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Overall Satisfaction</label>
+              <div class="star-rating-container">
+                <div class="star-rating">
+                  <input type="radio" id="star5" name="rating" value="5" />
+                  <label for="star5" title="5 stars">★</label>
+                  <input type="radio" id="star4" name="rating" value="4" />
+                  <label for="star4" title="4 stars">★</label>
+                  <input type="radio" id="star3" name="rating" value="3" />
+                  <label for="star3" title="3 stars">★</label>
+                  <input type="radio" id="star2" name="rating" value="2" />
+                  <label for="star2" title="2 stars">★</label>
+                  <input type="radio" id="star1" name="rating" value="1" />
+                  <label for="star1" title="1 star">★</label>
+                </div>
+                <div class="star-rating-text"></div>
+              </div>
+            </div>
+            <div class="form-group1">
+              <label for="comments">Your Feedback</label>
+              <textarea
+                id="comments"
+                rows="4"
+                required
+                placeholder="Please share your thoughts..."
+              ></textarea>
+            </div>
+            <div class="form-group2">
+              <label>Would you recommend us?</label>
+              <div class="recommend-options">
+                <label>
+                  <input
+                    type="radio"
+                    name="recommend"
+                    value="yes, Definitely"
+                    required
+                  />
+                  Yes, definitely
+                </label>
+                <label>
+                  <input type="radio" name="recommend" value="Maybe" />
+                  Maybe
+                </label>
+                <label>
+                  <input type="radio" name="recommend" value="No" />
+                  No
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="submit-feedback-btn">
+              Submit Feedback
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading-indicator">
+      <div class="spinner"></div>
+      <p>Loading climate data...</p>
+    </div>
+
+    <div class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Error loading data. Please check your connection.</span>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="feedback.js"></script>
+    <script src="effectsStats.js"></script>
+  </body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Pak ClimateChangeAnalyzer</title>
+    <!-- Chart.js & Leaflet -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="feedback.css" />
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <img
+            src="./img/logo.png"
+            alt="Climate Portal Logo"
+            class="logo-image"
+          />
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="about.html" class="active">About Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav" id="mobileNav">
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="causes.html">Causes</a></li>
+            <li><a href="effects.html">Effects</a></li>
+            <li><a href="about.html" class="active">About Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- About Us Section -->
+      <div class="section-title">
+        <h2 class="animate-text">About Us</h2>
+        <p class="section-subtitle">
+          Learn about the team behind Pakistan's Climate Change Analysis
+          Platform
+        </p>
+      </div>
+
+      <!-- Enhanced Developer Profile Section -->
+      <div class="info-sections">
+        <div class="developer-profile-card animate-text animate-delay-2">
+          <div class="profile-header">
+            <div class="profile-image-container">
+              <img
+                src="img/developer1.png"
+                alt="Sanobar Hussain"
+                class="profile-image"
+              />
+              <div class="profile-badge">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Computer Science Student</span>
+              </div>
+            </div>
+            <div class="profile-info">
+              <h3>Sanobar Hussain</h3>
+              <p class="profile-title"> Developer and Graphic Designer</p>
+              <p class="profile-description">
+                Passionate computer science student 
+              </p>
+            </div>
+          </div>
+
+          <div class="profile-details">
+            <div class="details-grid">
+              <div class="detail-item">
+                <div class="detail-icon">
+                  <i class="fas fa-id-card"></i>
+                </div>
+                <div class="detail-content">
+                  <h4>Academic Information</h4>
+                  <p><strong>Roll Number:</strong> BC-32(B)U/21</p>
+                  <p>
+                    <strong>University:</strong> Shaheed Benazir Woman
+                    University Peshawar
+                  </p>
+                  <p><strong>Supervisor:</strong> Dr. Tabinda Salam</p>
+                  <p><strong>Field of Study:</strong> Computer Science</p>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="detail-content">
+                  <h4>Contact Information</h4>
+                  <p><strong>Email:</strong> sanobarhussain8@gmail.com</p>
+                  <p><strong>Location:</strong> Peshawar, Pakistan</p>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon">
+                  <i class="fas fa-code"></i>
+                </div>
+                <div class="detail-content">
+                  <h4>Technical Skills</h4>
+                  <p><strong>Frontend:</strong> JavaScript, HTML, CSS</p>
+                  <p>
+                    <strong>Backend :</strong> Node.js, Express.js
+                  </p>
+                  <p><strong>Web Development , Graphic Designer</strong> </p>
+                
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon">
+                  <i class="fas fa-project-diagram"></i>
+                </div>
+                <div class="detail-content">
+                  <h4>Project Focus</h4>
+                  <p>
+                    <strong>Climate Monitoring:</strong> Pakistan's Climate
+                    Change Analysis
+                  </p>
+                    <p>
+                    <strong>Visualization:</strong> Interactive Charts and Maps
+                  </p>
+                  <p><strong>Impact:</strong> Environmental Research Support</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media Links -->
+          <div class="social-links">
+            <h4>Connect With Me</h4>
+            <div class="social-buttons">
+              <a
+                href="https://www.linkedin.com/in/sanober-hussain-1497b82a6/"
+                target="_blank"
+                class="social-btn linkedin"
+              >
+                <i class="fab fa-linkedin"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://github.com/SanoberHussain"
+                target="_blank"
+                class="social-btn github"
+              >
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+              </a>
+              <a
+                href="mailto:sanobarhussain8@gmail.com"
+                class="social-btn email"
+              >
+                <i class="fas fa-envelope"></i>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Information Section -->
+        <div class="project-info-card animate-text animate-delay-3">
+          <div class="project-header">
+            <h3>About This Project</h3>
+            <p class="project-subtitle">
+              Pakistan Climate Change Analysis Platform
+            </p>
+          </div>
+
+          <div class="project-content">
+            <div class="project-description">
+              <h4>Project Overview</h4>
+              <p>
+                This comprehensive climate analysis platform provides 
+                historical data visualization for Pakistan's climate change
+                patterns. The platform Analyzing greenhouse gas emissions,
+                temperature trends, and glacier changes across all provinces of
+                Pakistan.
+              </p>
+            </div>
+
+            <div class="project-features">
+              <h4>Key Features</h4>
+              <div class="features-grid">
+                <div class="feature-item">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Interactive Data Visualization</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-map-marked-alt"></i>
+                  <span>Provincial Climate Mapping</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-thermometer-half"></i>
+                  <span>Temperature Trend Analysis</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-mountain"></i>
+                  <span>Glacier Monitoring</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-cloud-rain"></i>
+                  <span>GHG Emissions Tracking</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-download"></i>
+                  <span>Data Export Capabilities</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-data">
+              <h4>Data Sources</h4>
+              <ul>
+                <li>Greenhouse Gas Emissions Data (1947-2024)</li>
+                <li>Temperature Records across Pakistan</li>
+                <li>Glacier Change Data from Northern Regions</li>
+                <li>Provincial Climate Impact Analysis</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Pak ClimateChangeAnalyzer</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Advanced climate analytics platform for researchers and
+              professionals. Providing accurate, real-time data with powerful
+              visualization tools for Pakistan's climate monitoring.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="causes.html">Causes</a></li>
+              <li><a href="effects.html">Effects</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Data Sources</h3>
+            <div class="footer-underline"></div>
+            <ul class="footer-links">
+              <li><a href="causes.html">GHG Emissions</a></li>
+              <li><a href="causes.html">Temperature Data</a></li>
+              <li><a href="causes.html">Glacier Monitoring</a></li>
+              <li><a href="about.html">Climate Analysis</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <div class="footer-underline"></div>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              For research collaboration and data access inquiries, please reach
+              out to our team.
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Pak ClimateChangeAnalyzer. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Feedback Button and Popup -->
+    <div class="feedback-container">
+      <button id="feedbackBtn" class="feedback-btn">
+        <i class="fas fa-comments"></i> Feedback
+      </button>
+      <div id="feedbackPopup" class="feedback-popup">
+        <div class="feedback-popup-content">
+          <div class="feedback-header">
+            <h3>Share Your Feedback</h3>
+            <button class="close-btn"><i class="fas fa-times"></i></button>
+          </div>
+          <form id="feedback-form" class="feedback-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                type="text"
+                id="name"
+                required
+                placeholder="Enter your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                required
+                placeholder="your@email.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Overall Satisfaction</label>
+              <div class="star-rating-container">
+                <div class="star-rating">
+                  <input type="radio" id="star5" name="rating" value="5" />
+                  <label for="star5" title="5 stars">★</label>
+                  <input type="radio" id="star4" name="rating" value="4" />
+                  <label for="star4" title="4 stars">★</label>
+                  <input type="radio" id="star3" name="rating" value="3" />
+                  <label for="star3" title="3 stars">★</label>
+                  <input type="radio" id="star2" name="rating" value="2" />
+                  <label for="star2" title="2 stars">★</label>
+                  <input type="radio" id="star1" name="rating" value="1" />
+                  <label for="star1" title="1 star">★</label>
+                </div>
+                <div class="star-rating-text"></div>
+              </div>
+            </div>
+            <div class="form-group1">
+              <label for="comments">Your Feedback</label>
+              <textarea
+                id="comments"
+                rows="4"
+                required
+                placeholder="Please share your thoughts..."
+              ></textarea>
+            </div>
+            <div class="form-group2">
+              <label>Would you recommend us?</label>
+              <div class="recommend-options">
+                <label>
+                  <input
+                    type="radio"
+                    name="recommend"
+                    value="yes, Definitely"
+                    required
+                  />
+                  Yes, definitely
+                </label>
+                <label>
+                  <input type="radio" name="recommend" value="Maybe" />
+                  Maybe
+                </label>
+                <label>
+                  <input type="radio" name="recommend" value="No" />
+                  No
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="submit-feedback-btn">
+              Submit Feedback
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading-indicator">
+      <div class="spinner"></div>
+      <p>Loading climate data...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Error loading data. Please check your connection.</span>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="feedback.js"></script>
+  </body>
+</html>
